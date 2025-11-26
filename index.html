@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hierro Forte Ecuador - Herrería y Construcción</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7880F6PTEY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-7880F6PTEY');
+    </script>
+    
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            emailjs.init("aArXRpAQMAEFxIYbH");
+        })();
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            background: white;
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Secciones */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+            margin: 1rem auto;
+        }
+
+        /* Cobertura Nacional */
+        .coverage {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .coverage h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 4px solid #ff6b35;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        /* Galería */
+        .gallery {
+            background: #f5f5f5;
+        }
+
+        .gallery-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid #ff6b35;
+            border-radius: 25px;
+            color: #ff6b35;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover {
+            background: #ff6b35;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .category-btn.active {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            display: none;
+        }
+
+        .gallery-grid.active {
+            display: grid;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 300px;
+            background: #ddd;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img,
+        .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img,
+        .gallery-item:hover video {
+            transform: scale(1.1);
+        }
+
+        .video-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .placeholder-image {
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Modal de Galería */
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            height: 90%;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-image-container {
+            position: relative;
+            width: 100%;
+            height: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-image,
+        .modal-video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .modal-image.active,
+        .modal-video.active {
+            opacity: 1;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2001;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #ff6b35;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            font-size: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s;
+            z-index: 2001;
+        }
+
+        .modal-nav:hover {
+            background: rgba(255, 107, 53, 0.7);
+        }
+
+        .modal-prev {
+            left: 20px;
+        }
+
+        .modal-next {
+            right: 20px;
+        }
+
+        .modal-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 2001;
+        }
+
+        .modal-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .modal-indicator.active {
+            background: #ff6b35;
+        }
+
+        /* Testimonios */
+        .testimonials {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .testimonials h2 {
+            color: white;
+        }
+
+        .testimonials h2::after {
+            background: #ff6b35;
+        }
+
+        .carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial {
+            min-width: 100%;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #555;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: #ff6b35;
+        }
+
+        /* Contacto */
+        .contact-section {
+            background: #f5f5f5;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item-number {
+            display: none;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: #ff6b35;
+            min-width: 40px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input, textarea {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            position: relative;
+            cursor: pointer;
+            border: none;
+        }
+
+        .whatsapp-btn::before {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Redes Sociales */
+        .social-section {
+            background: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .social-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .social-container h3 {
+            font-size: 2rem;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: none;
+            padding: 0;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .social-btn-facebook {
+            background: #1877F2;
+        }
+
+        .social-btn-instagram {
+            background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4);
+        }
+
+        .social-btn-tiktok {
+            background: #000000;
+        }
+
+        .social-btn svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .footer-social {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .footer-social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: none;
+            padding: 0;
+        }
+
+        .footer-social-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-social-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        /* Estilo para el texto del diseñador */
+        .designer-credit {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #aaa;
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .gallery-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .category-btn {
+                width: 200px;
+                text-align: center;
+            }
+
+            .modal-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .modal-prev {
+                left: 10px;
+            }
+
+            .modal-next {
+                right: 10px;
+            }
+
+            .modal-close {
+                top: 10px;
+                right: 15px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logo.png" alt="Hierro Forte Ecuador Logo" onerror="this.style.display='none'; this.nextElementSibling.innerHTML='🔥⚒️ Hierro Forte Ecuador'">
+                <span>Hierro Forte Ecuador</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Hierro Forte Ecuador</h1>
+            <p>Fortaleza en cada estructura</p>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">🇪🇨 Servicio profesional en todo Ecuador</p>
+            <div class="cta-buttons">
+                <a href="#contacto" class="btn btn-primary">Solicitar Cotización</a>
+                <a href="https://wa.me/593984254404" class="btn btn-secondary">WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cobertura Nacional -->
+    <div class="coverage">
+        <h3>🌎 Cobertura Nacional</h3>
+        <p>Trabajamos en todas las provincias de Ecuador - Costa, Sierra, Amazonía e Insular</p>
+    </div>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <h2>Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <h3>Construcción de Casas</h3>
+                <p>Estructuras metálicas completas para viviendas, con la más alta calidad y resistencia.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏭</div>
+                <h3>Galpones Industriales</h3>
+                <p>Diseño y construcción de galpones para uso industrial, comercial o agrícola.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚪</div>
+                <h3>Rejas y Portones</h3>
+                <p>Seguridad para tu hogar o negocio con diseños modernos y duraderos.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🪑</div>
+                <h3>Mesas y Muebles</h3>
+                <p>Mobiliario de acero personalizado para interiores y exteriores.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>Estructuras Metálicas</h3>
+                <p>Soluciones estructurales para proyectos de cualquier escala.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Trabajos Personalizados</h3>
+                <p>Diseños únicos adaptados a tus necesidades específicas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería con Categorías -->
+    <section id="galeria" class="gallery">
+        <h2>Nuestra Galería</h2>
+        
+        <!-- Botones de Categorías -->
+        <div class="gallery-categories">
+            <button class="category-btn active" data-category="construccion">🏗️ Construcción de Casas</button>
+            <button class="category-btn" data-category="estructura">🏭 Estructuras Metálicas</button>
+            <button class="category-btn" data-category="puertas">🚪 Puertas</button>
+            <button class="category-btn" data-category="rejas">🔒 Rejas</button>
+            <button class="category-btn" data-category="personalizados">✨ Trabajos Personalizados</button>
+        </div>
+
+        <!-- Galería Construcción de Casas -->
+        <div class="gallery-grid active" id="gallery-construccion">
+            <!-- Las imágenes se cargarán automáticamente -->
+        </div>
+
+        <!-- Galería Estructuras Metálicas -->
+        <div class="gallery-grid" id="gallery-estructura">
+            <!-- Las imágenes se cargarán automáticamente -->
+        </div>
+
+        <!-- Galería Puertas -->
+        <div class="gallery-grid" id="gallery-puertas">
+            <!-- Las imágenes se cargarán automáticamente -->
+        </div>
+
+        <!-- Galería Rejas -->
+        <div class="gallery-grid" id="gallery-rejas">
+            <!-- Las imágenes se cargarán automáticamente -->
+        </div>
+
+        <!-- Galería Trabajos Personalizados -->
+        <div class="gallery-grid" id="gallery-personalizados">
+            <!-- Las imágenes se cargarán automáticamente -->
+        </div>
+    </section>
+
+    <!-- Modal de Galería -->
+    <div class="gallery-modal" id="galleryModal">
+        <span class="modal-close" id="modalClose">&times;</span>
+        <button class="modal-nav modal-prev" id="modalPrev">&#10094;</button>
+        <button class="modal-nav modal-next" id="modalNext">&#10095;</button>
+        <div class="modal-content">
+            <div class="modal-image-container">
+                <img class="modal-image" id="modalImage" src="" alt="" style="display: none;">
+                <video class="modal-video" id="modalVideo" src="" controls style="display: none;"></video>
+            </div>
+            <div class="modal-indicators" id="modalIndicators"></div>
+        </div>
+    </div>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="testimonials">
+        <h2>Lo Que Dicen Nuestros Clientes</h2>
+        <div class="carousel">
+            <div class="carousel-container">
+                <div class="testimonial">
+                    <p class="testimonial-text">"Excelente trabajo en la construcción de mi galpón. Muy profesionales y puntuales. Lo recomiendo al 100%."</p>
+                    <p class="testimonial-author">- Carlos M., Guayaquil</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Las rejas quedaron hermosas y muy seguras. Superaron mis expectativas. Gracias por el excelente servicio."</p>
+                    <p class="testimonial-author">- María L., Quito</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Construyeron la estructura de mi casa en tiempo récord. Trabajo impecable y precio justo. Muy satisfecho."</p>
+                    <p class="testimonial-author">- Jorge P., Cuenca</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Los muebles de acero para mi restaurante quedaron espectaculares. Calidad y diseño de primera."</p>
+                    <p class="testimonial-author">- Andrea R., Manta</p>
+                </div>
+            </div>
+            <div class="carousel-dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contact-section">
+        <h2>Contáctanos</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Información de Contacto</h3>
+                <div class="contact-item">
+                    <button class="contact-icon" onclick="openWhatsApp('593984254404')" style="background:none; border:none; cursor:pointer; padding:0;">📱</button>
+                    <div>
+                        <p><strong>WhatsApp 1</strong></p>
+                        <p class="contact-item-number">0984254404</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <button class="contact-icon" onclick="openWhatsApp('593980722581')" style="background:none; border:none; cursor:pointer; padding:0;">📱</button>
+                    <div>
+                        <p><strong>WhatsApp 2</strong></p>
+                        <p class="contact-item-number">0980722581</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🇪🇨</span>
+                    <div>
+                        <p><strong>Ubicación:</strong></p>
+                        <p>Servicio en todo Ecuador</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">⏰</span>
+                    <div>
+                        <p><strong>Horario:</strong></p>
+                        <p>Lunes a Domingo: 7:00 AM - 9:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <form onsubmit="handleSubmit(event)">
+                <input type="text" name="nombre" placeholder="Nombre completo" required>
+                <input type="email" name="email" placeholder="Correo electrónico" required>
+                <input type="tel" name="telefono" placeholder="Teléfono" required>
+                <textarea name="proyecto" placeholder="Cuéntanos sobre tu proyecto y ubicación" required></textarea>
+                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Redes Sociales -->
+    <section class="social-section">
+        <div class="social-container">
+            <h3>Síguenos en Redes Sociales</h3>
+            <div class="social-buttons">
+                <button class="social-btn social-btn-facebook" onclick="openSocial('facebook')" title="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </button>
+                <button class="social-btn social-btn-instagram" onclick="openSocial('instagram')" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Buttons -->
+    <div class="whatsapp-float">
+        <button class="whatsapp-btn" onclick="openWhatsApp('593984254404')"></button>
+        <button class="whatsapp-btn" onclick="openWhatsApp('593980722581')"></button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Hierro Forte Ecuador. Todos los derechos reservados.</p>
+        <p>Fortaleza en cada estructura | Servicio profesional en todo Ecuador 🇪🇨</p>
+        <div class="footer-social">
+            <button class="footer-social-btn social-btn-facebook" onclick="openSocial('facebook')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </button>
+            <button class="footer-social-btn social-btn-instagram" onclick="openSocial('instagram')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </button>
+        </div>
+        <!-- Texto agregado -->
+        <div class="designer-credit">designed by brizacherflores@gmail.com</div>
+    </footer>
+
+    <script>
+        let currentSlideIndex = 0;
+        let currentModalMedia = [];
+        let currentModalIndex = 0;
+        let autoSlideInterval;
+
+        // Configuración SIMPLIFICADA de categorías - RUTAS RELATIVAS
+        const categories = {
+            'construccion': {
+                path: 'imagenes/construccion-de-casas/',
+                title: 'Construcción de Casa',
+                media: [
+                    { type: 'image', src: 'imagenes/construccion-de-casas/1.jpg', alt: 'Construcción de Casa 1' },
+                    { type: 'image', src: 'imagenes/construccion-de-casas/2.jpg', alt: 'Construcción de Casa 2' },
+                    { type: 'image', src: 'imagenes/construccion-de-casas/3.jpg', alt: 'Construcción de Casa 3' }
+                ]
+            },
+            'estructura': {
+                path: 'imagenes/estructura-metalica/',
+                title: 'Estructura Metálica',
+                media: [
+                    { type: 'image', src: 'imagenes/estructura-metalica/1.jpg', alt: 'Estructura Metálica 1' },
+                    { type: 'image', src: 'imagenes/estructura-metalica/2.jpg', alt: 'Estructura Metálica 2' },
+                    { type: 'image', src: 'imagenes/estructura-metalica/3.jpg', alt: 'Estructura Metálica 3' }
+                ]
+            },
+            'puertas': {
+                path: 'imagenes/puertas/',
+                title: 'Puerta',
+                media: [
+                    { type: 'image', src: 'imagenes/puertas/1.jpg', alt: 'Puerta 1' },
+                    { type: 'image', src: 'imagenes/puertas/2.jpg', alt: 'Puerta 2' },
+                    { type: 'image', src: 'imagenes/puertas/3.jpg', alt: 'Puerta 3' }
+                ]
+            },
+            'rejas': {
+                path: 'imagenes/rejas/',
+                title: 'Reja',
+                media: [
+                    { type: 'image', src: 'imagenes/rejas/1.jpg', alt: 'Reja 1' },
+                    { type: 'image', src: 'imagenes/rejas/2.jpg', alt: 'Reja 2' },
+                    { type: 'image', src: 'imagenes/rejas/3.jpg', alt: 'Reja 3' }
+                ]
+            },
+            'personalizados': {
+                path: 'imagenes/trabajos-personalizados/',
+                title: 'Trabajo Personalizado',
+                media: [
+                    { type: 'image', src: 'imagenes/trabajos-personalizados/1.jpg', alt: 'Trabajo Personalizado 1' },
+                    { type: 'image', src: 'imagenes/trabajos-personalizados/2.jpg', alt: 'Trabajo Personalizado 2' },
+                    { type: 'image', src: 'imagenes/trabajos-personalizados/3.jpg', alt: 'Trabajo Personalizado 3' }
+                ]
+            }
+        };
+
+        // Función SIMPLIFICADA para cargar imágenes de una categoría
+        function loadCategoryImages(categoryId) {
+            const galleryGrid = document.getElementById(`gallery-${categoryId}`);
+            const category = categories[categoryId];
+            
+            // Limpiar galería existente
+            galleryGrid.innerHTML = '';
+            
+            // Si no hay medios definidos, mostrar mensaje
+            if (!category.media || category.media.length === 0) {
+                galleryGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                        <p style="font-size: 1.2rem; color: #666;">No hay contenido disponible para esta categoría</p>
+                        <p style="color: #888; margin-top: 1rem;">Próximamente agregaremos más contenido</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Crear elementos de galería
+            category.media.forEach((mediaItem, index) => {
+                createGalleryItem(categoryId, mediaItem, index);
+            });
+        }
+
+        // Función auxiliar para crear elementos de galería
+        function createGalleryItem(categoryId, mediaItem, index) {
+            const galleryGrid = document.getElementById(`gallery-${categoryId}`);
+            const category = categories[categoryId];
+            
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
+            
+            if (mediaItem.type === 'image') {
+                const img = document.createElement('img');
+                img.src = mediaItem.src;
+                img.alt = mediaItem.alt;
+                img.loading = 'lazy';
+                img.onerror = function() {
+                    // Si la imagen no carga, mostrar placeholder
+                    this.style.display = 'none';
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'placeholder-image';
+                    placeholder.innerHTML = `
+                        <div>
+                            <p style="margin-bottom: 0.5rem;">📷 Imagen no disponible</p>
+                            <p style="font-size: 0.9rem; color: #666;">${mediaItem.alt}</p>
+                        </div>
+                    `;
+                    galleryItem.appendChild(placeholder);
+                };
+                
+                galleryItem.appendChild(img);
+            } else if (mediaItem.type === 'video') {
+                const video = document.createElement('video');
+                video.src = mediaItem.src;
+                video.alt = mediaItem.alt;
+                video.preload = 'metadata';
+                video.muted = true;
+                video.playsInline = true;
+                
+                galleryItem.appendChild(video);
+                
+                // Agregar indicador de video
+                const videoIndicator = document.createElement('div');
+                videoIndicator.className = 'video-indicator';
+                videoIndicator.textContent = 'VIDEO';
+                galleryItem.appendChild(videoIndicator);
+            }
+            
+            galleryGrid.appendChild(galleryItem);
+            
+            // Agregar evento click para abrir modal
+            galleryItem.addEventListener('click', () => {
+                openGalleryModal(categoryId, index);
+            });
+        }
+
+        // Función para abrir modal de galería
+        function openGalleryModal(categoryId, mediaIndex) {
+            const category = categories[categoryId];
+            const modal = document.getElementById('galleryModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalVideo = document.getElementById('modalVideo');
+            const modalIndicators = document.getElementById('modalIndicators');
+            
+            // Limpiar indicadores
+            modalIndicators.innerHTML = '';
+            
+            // Obtener todos los medios válidos
+            currentModalMedia = category.media || [];
+            
+            // Si no hay medios válidos, salir
+            if (currentModalMedia.length === 0) return;
+            
+            // Ajustar índice si es necesario
+            currentModalIndex = Math.min(mediaIndex, currentModalMedia.length - 1);
+            
+            // Mostrar medio actual
+            showModalMedia(currentModalIndex);
+            
+            // Crear indicadores
+            currentModalMedia.forEach((_, index) => {
+                const indicator = document.createElement('div');
+                indicator.className = `modal-indicator ${index === currentModalIndex ? 'active' : ''}`;
+                indicator.addEventListener('click', () => {
+                    showModalMedia(index);
+                });
+                modalIndicators.appendChild(indicator);
+            });
+            
+            // Mostrar modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Iniciar navegación automática (solo para imágenes)
+            startAutoSlide();
+        }
+
+        // Función para mostrar medio en modal
+        function showModalMedia(index) {
+            const modalImage = document.getElementById('modalImage');
+            const modalVideo = document.getElementById('modalVideo');
+            const indicators = document.querySelectorAll('.modal-indicator');
+            
+            // Actualizar índice
+            currentModalIndex = index;
+            const media = currentModalMedia[index];
+            
+            // Ocultar medios actuales
+            modalImage.classList.remove('active');
+            modalVideo.classList.remove('active');
+            
+            // Esperar a que se oculten para cambiar la fuente
+            setTimeout(() => {
+                if (media.type === 'image') {
+                    modalImage.style.display = 'block';
+                    modalVideo.style.display = 'none';
+                    modalVideo.pause();
+                    modalImage.src = media.src;
+                    modalImage.alt = media.alt;
+                } else {
+                    modalImage.style.display = 'none';
+                    modalVideo.style.display = 'block';
+                    modalVideo.src = media.src;
+                    modalVideo.setAttribute('title', media.alt);
+                }
+                
+                // Mostrar medio nuevo
+                setTimeout(() => {
+                    if (media.type === 'image') {
+                        modalImage.classList.add('active');
+                    } else {
+                        modalVideo.classList.add('active');
+                        // Reproducir video automáticamente
+                        modalVideo.play().catch(e => {
+                            console.log('Auto-play prevented:', e);
+                            // Si el auto-play falla, mostrar controles
+                            modalVideo.controls = true;
+                        });
+                    }
+                }, 50);
+            }, 300);
+            
+            // Actualizar indicadores
+            indicators.forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+            });
+        }
+
+        // Función para navegar al siguiente medio
+        function nextModalMedia() {
+            const nextIndex = (currentModalIndex + 1) % currentModalMedia.length;
+            showModalMedia(nextIndex);
+        }
+
+        // Función para navegar al medio anterior
+        function prevModalMedia() {
+            const prevIndex = (currentModalIndex - 1 + currentModalMedia.length) % currentModalMedia.length;
+            showModalMedia(prevIndex);
+        }
+
+        // Función para iniciar navegación automática (solo imágenes)
+        function startAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => {
+                // Solo avanzar automáticamente si el medio actual es una imagen
+                if (currentModalMedia[currentModalIndex]?.type === 'image') {
+                    nextModalMedia();
+                }
+            }, 5000); // Cambiar cada 5 segundos
+        }
+
+        // Función para detener navegación automática
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        // Función para cerrar modal
+        function closeGalleryModal() {
+            const modal = document.getElementById('galleryModal');
+            const modalVideo = document.getElementById('modalVideo');
+            
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            stopAutoSlide();
+            
+            // Pausar video al cerrar modal
+            if (modalVideo) {
+                modalVideo.pause();
+                modalVideo.currentTime = 0; // Reiniciar video
+            }
+        }
+
+        // Función para cambiar de categoría
+        function switchCategory(categoryId) {
+            // Actualizar botones activos
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${categoryId}"]`).classList.add('active');
+
+            // Ocultar todas las galerías
+            document.querySelectorAll('.gallery-grid').forEach(grid => {
+                grid.classList.remove('active');
+            });
+
+            // Mostrar galería seleccionada
+            document.getElementById(`gallery-${categoryId}`).classList.add('active');
+
+            // Cargar medios si no se han cargado
+            if (document.getElementById(`gallery-${categoryId}`).children.length === 0) {
+                loadCategoryImages(categoryId);
+            }
+        }
+
+        // Inicializar galerías
+        function initGallery() {
+            // Cargar la categoría inicial (construcción)
+            loadCategoryImages('construccion');
+
+            // Agregar event listeners a los botones
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    switchCategory(category);
+                });
+            });
+
+            // Agregar event listeners al modal
+            document.getElementById('modalClose').addEventListener('click', closeGalleryModal);
+            document.getElementById('modalPrev').addEventListener('click', prevModalMedia);
+            document.getElementById('modalNext').addEventListener('click', nextModalMedia);
+
+            // Cerrar modal al hacer clic fuera del contenido
+            document.getElementById('galleryModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeGalleryModal();
+                }
+            });
+
+            // Pausar navegación automática al interactuar con el modal
+            document.querySelector('.modal-content').addEventListener('mouseenter', stopAutoSlide);
+            document.querySelector('.modal-content').addEventListener('mouseleave', startAutoSlide);
+
+            // Navegación con teclado
+            document.addEventListener('keydown', function(e) {
+                const modal = document.getElementById('galleryModal');
+                if (modal.classList.contains('active')) {
+                    if (e.key === 'Escape') {
+                        closeGalleryModal();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevModalMedia();
+                    } else if (e.key === 'ArrowRight') {
+                        nextModalMedia();
+                    }
+                }
+            });
+        }
+
+        function openWhatsApp(number) {
+            const message = encodeURIComponent('Hola, necesito información sobre sus servicios');
+            
+            // Tracking de Google Analytics - Click en WhatsApp
+            gtag('event', 'click_whatsapp', {
+                'event_category': 'Contacto',
+                'event_label': 'WhatsApp ' + number,
+                'value': 1
+            });
+            
+            window.open(`https://wa.me/${number}?text=${message}`, '_blank');
+        }
+
+        function openSocial(platform) {
+            const socialLinks = {
+                facebook: 'https://www.facebook.com/hierroforte.ecuador/',
+                instagram: 'https://www.instagram.com/hierroforte.ecuador/',
+                };
+            
+            // Tracking de Google Analytics - Click en redes sociales
+            gtag('event', 'click_social', {
+                'event_category': 'Redes Sociales',
+                'event_label': platform,
+                'value': 1
+            });
+            
+            window.open(socialLinks[platform], '_blank');
+        }
+
+        function currentSlide(n) {
+            showSlide(currentSlideIndex = n);
+        }
+
+        function showSlide(n) {
+            const slides = document.querySelector('.carousel-container');
+            const dots = document.querySelectorAll('.dot');
+            const totalSlides = dots.length;
+
+            if (n >= totalSlides) currentSlideIndex = 0;
+            if (n < 0) currentSlideIndex = totalSlides - 1;
+
+            slides.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentSlideIndex].classList.add('active');
+        }
+
+        // Auto-advance carousel
+        setInterval(() => {
+            currentSlideIndex++;
+            showSlide(currentSlideIndex);
+        }, 5000);
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const nombre = e.target.nombre.value;
+            const email = e.target.email.value;
+            const telefono = e.target.telefono.value;
+            const proyecto = e.target.proyecto.value;
+            
+            // Mostrar mensaje de envío
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Enviando...';
+            submitBtn.disabled = true;
+            
+            // Preparar parámetros para EmailJS
+            const templateParams = {
+                nombre: nombre,
+                email: email,
+                telefono: telefono,
+                proyecto: proyecto
+            };
+            
+            // Enviar email con EmailJS
+            emailjs.send('service_erkr20l', 'template_7xyws48', templateParams)
+                .then(function(response) {
+                    console.log('Email enviado exitosamente!', response.status, response.text);
+                    
+                    // Enviar respuesta automática al cliente
+                    emailjs.send('service_erkr20l', 'template_9hwsxe2', templateParams)
+                        .then(function(response) {
+                            console.log('Respuesta automática enviada al cliente!', response.status, response.text);
+                        }, function(error) {
+                            console.error('Error al enviar respuesta automática:', error);
+                        });
+                    
+                    // Crear mensaje SIMPLE para WhatsApp
+                    const whatsappMessage = `NUEVO CLIENTE - Mensaje por WhatsApp%0A%0ANombre: ${nombre}%0ATeléfono: ${telefono}`;
+                    
+                    // Abrir WhatsApp
+                    window.open(`https://wa.me/593984254404?text=${whatsappMessage}`, '_blank');
+                    
+                    // Limpiar formulario
+                    e.target.reset();
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Tracking de Google Analytics - Formulario enviado exitosamente
+                    gtag('event', 'form_submit_success', {
+                        'event_category': 'Formulario',
+                        'event_label': 'Contacto Exitoso',
+                        'value': 10
+                    });
+                    
+                    alert('¡Gracias por contactarnos! Tu mensaje ha sido enviado exitosamente. También te hemos redirigido a WhatsApp.');
+                }, function(error) {
+                    console.error('Error al enviar email:', error);
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    alert('Hubo un error al enviar el mensaje. Por favor, intenta nuevamente o contáctanos por WhatsApp.');
+                });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Tracking de navegación interna
+                    gtag('event', 'click_navigation', {
+                        'event_category': 'Navegación',
+                        'event_label': this.getAttribute('href'),
+                        'value': 1
+                    });
+                    
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Tracking de clicks en botones CTA
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                gtag('event', 'click_cta', {
+                    'event_category': 'CTA',
+                    'event_label': this.textContent,
+                    'value': 1
+                });
+            });
+        });
+
+        // Inicializar la galería cuando el documento esté listo
+        document.addEventListener('DOMContentLoaded', initGallery);
+    </script>
+</body>
+</html>
